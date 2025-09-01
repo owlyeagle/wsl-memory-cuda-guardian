@@ -1,0 +1,55 @@
+# WSL2 Configuration for AI/ML Workloads
+# Optimized for Intel 14900K (24 cores/32 threads), 96GB RAM, RTX 5070 Ti (16GB VRAM)
+# Place this file in your Windows user directory: C:\Users\YourUsername\.wslconfig
+
+[wsl2]
+# Memory allocation - Reserve 8GB for Windows, allocate 88GB to WSL2
+memory=88GB
+
+# CPU allocation - Use 16 logical cores (8P+8E cores on 14900K)
+# This provides optimal performance while leaving headroom for Windows
+processors=16
+
+# Network configuration
+localhostForwarding=true
+
+# Swap configuration - Minimal swap to prevent Windows RAM consumption
+# while providing safety net for memory spikes
+swap=8GB
+
+# GUI and graphics support (for WSLg if needed)
+guiApplications=true
+
+# Experimental features for better performance (uncomment if desired)
+[experimental]
+# Gradual memory reclaim helps with long-running AI workloads
+autoMemoryReclaim=gradual
+
+# Sparse VHD reduces disk space usage for large WSL2 installations
+sparseVhd=true
+
+# Network mode for better Docker networking (requires Windows 11 22H2+)
+# networkingMode=mirrored
+
+# DNS tunneling for better network performance
+# dnsTunneling=true
+
+# Auto-proxy for improved network compatibility
+# autoProxy=true
+
+# Notes for different system configurations:
+#
+# For RTX 5090 systems (typically 128GB+ RAM):
+# memory=120GB
+# processors=20
+# swap=16GB
+#
+# For RTX 4090 systems (typically 64GB RAM):
+# memory=56GB  
+# processors=12
+# swap=8GB
+#
+# For RTX 4070 Ti systems (typically 32GB RAM):
+# memory=28GB
+# processors=8
+# swap=4GB
